@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261218-014453-3411-FiveDimensionalDyadicPackingExceedsTwentyFive",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "c1e011dfa359b2d382f50dcf5f89076559090f2fc2ea76e51bdcb4bc78e0d312",
+      "source": {
+        "revision": "770e4de6ae8ac400c2a5383118f113e6d255d298",
+        "path": "README.md",
+        "sha256": "847d244c03b5faa0b69fc8adb8ecbf973960a55ca5b4449eeb6bd06a40456dba",
+        "authors": [
+          "Vadim Genkin"
+        ],
+        "locator": "§6, after Theorem 15, printed p. 6, five-dimensional branch of “We do not know whether larger boxes allow larger sets”.",
+        "prior_credit": "Vadim Genkin posed the question, gave the 25-point witness in Appendix A, and reported the SAT exclusion of a 26-point packing containing the origin in the centered box of radius four. The fixed Trureturing development gives a separate 25-point construction in five coordinates. These results establish the witness size and the reported bound in the searched box."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does some centered integer box $[-B,B]^5$, with $B\\in\\mathbb{Z}_{\\ge 0}$, contain a finite set $P\\subseteq A_4$ with $0\\in P$, $|P|>25$, and $P-P\\subseteq D_5\\cup 2D_5\\cup 4D_5$? A packing in one such box also fits in every larger box.\n\nGenkin gives a $25$-point packing in Appendix A and reports that a SAT search excluded $26$ points with the origin in $[-4,4]^5$ under the dyadic difference condition in §6. This exclusion applies to the searched box.",
+          "title": "Genkin’s larger-box question for dyadic packings in five dimensions",
+          "value": "The target asks whether the 25-point threshold can be exceeded in five coordinates as the box grows. Dividing out a common power of two makes the three-scale difference condition sufficient for the original existence question."
+        },
+        "zh": {
+          "statement": "是否存在整数 $B\\ge 0$，使中心盒子 $[-B,B]^5$ 中有一个有限集 $P\\subseteq A_4$，满足 $0\\in P$、$|P|>25$，且 $P-P\\subseteq D_5\\cup 2D_5\\cup 4D_5$？只要这样的装填在一个盒子中存在，它也能放进每个更大的盒子。\n\n根金在附录 A 给出一个含 $25$ 个点的装填，并报告 SAT 搜索排除了在 $[-4,4]^5$ 中含原点、满足第 6 节二进差分条件的 $26$ 点装填。该排除结果适用于所搜索的盒子。",
+          "title": "根金关于五维二进装填的大盒子问题",
+          "value": "该命题询问随着盒子增大，五坐标装填能否超过 25 个点。除去坐标中共有的二次幂后，原存在性问题可用三个尺度的差分条件来表述。"
+        }
+      }
+    }
+  }
 }
