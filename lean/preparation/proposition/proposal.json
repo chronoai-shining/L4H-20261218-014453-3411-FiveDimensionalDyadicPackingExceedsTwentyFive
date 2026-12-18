@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does some centered integer box $[-B,B]^5$, with $B\\in\\mathbb{Z}_{\\ge 0}$, contain a finite set $P\\subseteq A_4$ with $0\\in P$, $|P|>25$, and $P-P\\subseteq D_5\\cup 2D_5\\cup 4D_5$? A packing in one such box also fits in every larger box.",
+      "id": "five-coordinate-box-and-threshold",
+      "lean_fragment": "∃ (B : ℤ) (P : Finset (Fin 5 → ℤ)),\n  0 ≤ B ∧\n  0 ∈ P ∧\n  25 < P.card ∧\n  (∀ x ∈ P, Finset.sum Finset.univ x = 0 ∧\n    ∀ i : Fin 5, -B ≤ x i ∧ x i ≤ B) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A_4=\\{x\\in\\mathbb{Z}^5:\\sum_{i=0}^{4}x_i=0\\}$ and $D_5=\\{z\\in A_4:\\min_{0\\le i\\le 4}z_i\\ge -1\\ \\text{or}\\ \\max_{0\\le i\\le 4}z_i\\le 1\\}$. Here $P-P=\\{x-y:x,y\\in P\\}$ and $2^jD_5=\\{2^jz:z\\in D_5\\}$.",
+      "id": "zero-sum-and-one-sided-differences",
+      "lean_fragment": "Finset.sum Finset.univ z = 0 ∧\n      ((∀ i : Fin 5, -1 ≤ z i) ∨ (∀ i : Fin 5, z i ≤ 1)) ∧\n      (∀ i : Fin 5, x i - y i = (2 : ℤ) ^ j * z i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Section 6 uses $D_5^{(2)}=\\bigcup_{j\\ge 0}2^jD_5$. For the existence question in five coordinates, it suffices to use $j=0,1,2$. To see this, start with a packing for $D_5^{(2)}$ containing the origin and divide every point by the largest common power of two in its coordinates. This preserves cardinality and membership of all differences in $D_5^{(2)}$, since dividing a vector of $D_5$ by a positive integer that divides all its coordinates keeps the vector in $D_5$. The resulting set has at least two parity classes. Differences across classes belong to $D_5$. Every coordinate of a vector in $D_5$ lies in $[-4,4]$, so a difference within a class is a sum of two vectors in $D_5$ and lies in $[-8,8]^5$. If it were nonzero and divisible by $8$ in every coordinate, it would have both an $8$ and a $-8$ by the zero-sum condition. Each summand would then have both a $4$ and a $-4$, contradicting membership in $D_5$. Thus every nonzero difference has a representation with $j\\le 2$. The zero difference uses scale $1$. Conversely, the union of the three displayed dilates is contained in $D_5^{(2)}$.",
+      "id": "three-scales-by-parity-normalization",
+      "lean_fragment": "(∀ x ∈ P, ∀ y ∈ P,\n    ∃ (j : ℕ) (z : Fin 5 → ℤ),\n      j ≤ 2 ∧\n      Finset.sum Finset.univ z = 0 ∧\n      ((∀ i : Fin 5, -1 ≤ z i) ∨ (∀ i : Fin 5, z i ≤ 1)) ∧\n      (∀ i : Fin 5, x i - y i = (2 : ℤ) ^ j * z i))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-770e4de6ae8ac400c2a5383118f113e6d255d298",
+  "reading": {
+    "en": {
+      "contribution": "Settle whether any centered integer box contains a packing of at least twenty-six points with the origin and the prescribed dyadic differences. A construction of twenty-six points suffices in one direction. A proof that every such packing has at most twenty-five points would settle the other.",
+      "credit": "Vadim Genkin posed the question, listed a twenty-five-point packing found by SAT in Appendix A, and reported the SAT exclusion of twenty-six points with the origin in the centered box of radius four. Trureturing gave an explicit construction from cube corners and extra points and formalized its validity. Translating the appendix list and permuting the coordinates gives the Trureturing configuration.",
+      "motivation": "A larger packing in the five-coordinate zero-sum lattice would improve the packing lower bound on the size of an odd-order abelian group that supports a unique multiset sums family of size five.",
+      "statement": "Does some centered integer box $[-B,B]^5$, with $B\\in\\mathbb{Z}_{\\ge 0}$, contain a finite set $P\\subseteq A_4$ with $0\\in P$, $|P|>25$, and $P-P\\subseteq D_5\\cup 2D_5\\cup 4D_5$? A packing in one such box also fits in every larger box.\n\nGenkin gives a $25$-point packing in Appendix A and reports that a SAT search excluded $26$ points with the origin in $[-4,4]^5$ under the dyadic difference condition in §6. This exclusion applies to the searched box.",
+      "title": "Genkin’s larger-box question for dyadic packings in five dimensions"
+    },
+    "zh": {
+      "contribution": "判定是否有一个中心整数盒子容纳至少二十六个点，其中包含原点，并且任意两点之差满足指定的二进条件。给出二十六点构造即可作出肯定回答。若证明每个这样的装填至多有二十五个点，就能作出否定回答。",
+      "credit": "瓦迪姆·根金提出这个问题，在附录 A 中列出由 SAT 搜索找到的二十五点装填，并报告了 SAT 搜索排除半径为四的中心盒子中含原点的二十六点装填。Trureturing 给出了由立方体顶点和附加点组成的显式构造，并形式化证明了它满足装填条件。将附录中的点集平移并重排坐标，就得到 Trureturing 的构型。",
+      "motivation": "若能在五坐标零和格中构造更大的装填，就能提高由装填论证得到的群阶下界。这里的群是能容纳五元唯一多重集和族的奇数阶阿贝尔群。",
+      "statement": "是否存在整数 $B\\ge 0$，使中心盒子 $[-B,B]^5$ 中有一个有限集 $P\\subseteq A_4$，满足 $0\\in P$、$|P|>25$，且 $P-P\\subseteq D_5\\cup 2D_5\\cup 4D_5$？只要这样的装填在一个盒子中存在，它也能放进每个更大的盒子。\n\n根金在附录 A 给出一个含 $25$ 个点的装填，并报告 SAT 搜索排除了在 $[-4,4]^5$ 中含原点、满足第 6 节二进差分条件的 $26$ 点装填。该排除结果适用于所搜索的盒子。",
+      "title": "根金关于五维二进装填的大盒子问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261218-014453-3411-FiveDimensionalDyadicPackingExceedsTwentyFive",
+  "review_scope": {
+    "boundary_cases": "The centered box includes its boundary. A larger radius preserves any existing witness. Radius zero contains only the origin. Any packing larger than 25 has a 26-point subset containing zero. A diagonal pair uses exponent zero and the zero vector.",
+    "correspondence": {
+      "conclusion": "The target asks whether a packing has strictly more than 25 points. This is the full five-coordinate existence question from section 6.",
+      "correspondence": "A finite set fits in a centered integer box by taking the maximum absolute coordinate. Translation by an existing point includes the origin if needed, preserving the lattice and all differences. Removing a common power of two and using parity gives a packing with witnesses at scales one, two, or four. Every packing at these scales meets the paper's full dyadic criterion.",
+      "definitions": "Section 2 defines the zero-sum lattice and the two one-sided alternatives for the difference set. Section 6 takes the union of all its dyadic dilates. Lean expresses the lattice and the alternatives on functions from Fin 5 to the integers.",
+      "hypotheses": "A finite set of five-coordinate zero-sum integer vectors contains the origin, obeys a common centered integer radius, and satisfies the difference criterion for each ordered pair. The target allows any nonnegative integer radius.",
+      "reviewer": "site-review-4ITW4yd_6Te4npLDXaFcmCkGdxKo-KMfgs-nz22YjRc",
+      "scope": "Appendix A and the specialization of Trureturing's packing_spec at four tail coordinates each yield 25 points. Section 6 reports the radius-four exclusion for 26-point sets that contain zero. The full five-coordinate question remains open in the reviewed material.",
+      "source_statement": "Vadim Genkin, arXiv:2612.19109v1, section 6, printed page 6 after Theorem 15, asks whether larger boxes allow larger sets. The preceding five-coordinate clause fixes the threshold at 25 and uses the full dyadic difference condition."
+    },
+    "dependencies": "The correspondence uses the definitions from sections 2 and 6 and the parity proof in the audit. Appendix A and the pinned Lean construction provide the packing witnesses. The bounded exclusion is the SAT result reported in section 6.",
+    "domains": "Fin 5 indexes the five integer coordinates. The sum equation defines a rank-four lattice. B is a nonnegative integer, P is a finite set and the scale exponent is a natural number chosen separately for each ordered pair.",
+    "nonvacuity": "Both 25-point constructions meet the lattice, origin and pairwise difference requirements at radius four. The strict threshold requires at least 26 points.",
+    "preparer": "site-publication-770e4de6ae8ac400c2a5383118f113e6d255d298",
+    "reviewer": "site-review-4ITW4yd_6Te4npLDXaFcmCkGdxKo-KMfgs-nz22YjRc",
+    "source_sha256": "847d244c03b5faa0b69fc8adb8ecbf973960a55ca5b4449eeb6bd06a40456dba",
+    "target_digest": "c1e011dfa359b2d382f50dcf5f89076559090f2fc2ea76e51bdcb4bc78e0d312"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vadim Genkin"
+    ],
+    "locator": "§6, after Theorem 15, printed p. 6, five-dimensional branch of “We do not know whether larger boxes allow larger sets”.",
+    "path": "README.md",
+    "prior_credit": "Vadim Genkin posed the question, gave the 25-point witness in Appendix A, and reported the SAT exclusion of a 26-point packing containing the origin in the centered box of radius four. The fixed Trureturing development gives a separate 25-point construction in five coordinates. These results establish the witness size and the reported bound in the searched box.",
+    "revision": "770e4de6ae8ac400c2a5383118f113e6d255d298",
+    "sha256": "847d244c03b5faa0b69fc8adb8ecbf973960a55ca5b4449eeb6bd06a40456dba"
+  },
+  "source_digest": "847d244c03b5faa0b69fc8adb8ecbf973960a55ca5b4449eeb6bd06a40456dba",
+  "sources": {
+    "README.md": {
+      "sha256": "847d244c03b5faa0b69fc8adb8ecbf973960a55ca5b4449eeb6bd06a40456dba"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∃ (B : ℤ) (P : Finset (Fin 5 → ℤ)),\n  0 ≤ B ∧\n  0 ∈ P ∧\n  25 < P.card ∧\n  (∀ x ∈ P, Finset.sum Finset.univ x = 0 ∧\n    ∀ i : Fin 5, -B ≤ x i ∧ x i ≤ B) ∧\n  (∀ x ∈ P, ∀ y ∈ P,\n    ∃ (j : ℕ) (z : Fin 5 → ℤ),\n      j ≤ 2 ∧\n      Finset.sum Finset.univ z = 0 ∧\n      ((∀ i : Fin 5, -1 ≤ z i) ∨ (∀ i : Fin 5, z i ≤ 1)) ∧\n      (∀ i : Fin 5, x i - y i = (2 : ℤ) ^ j * z i))\n)\n",
+    "state": "preparing",
+    "target_digest": "c1e011dfa359b2d382f50dcf5f89076559090f2fc2ea76e51bdcb4bc78e0d312"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Radius zero contains only the origin. A witness fits in every larger centered box. A packing larger than 25 can be restricted to 26 points including zero while keeping every difference condition.",
+      "clause": "five-coordinate-box-and-threshold",
+      "conclusion": "The inequality 25 < P.card requires at least 26 distinct points. A finite anchored packing always admits a finite maximum absolute coordinate, so allowing any radius captures the full question.",
+      "definitions": "Fin 5 indexes the five coordinates in A4. Summing over Finset.univ imposes the lattice equation, and the two coordinate inequalities give the closed centered box of radius B.",
+      "dependencies": "Section 6 after Theorem 15 supplies the question, and section 2 supplies the lattice definition. The maximum absolute coordinate of a finite set supplies a radius after translation.",
+      "hypotheses": "The points lie in a common centered box in the zero-sum lattice, and the set contains the origin. Subtracting one point from all points anchors any nonempty lattice packing while preserving every difference.",
+      "nonvacuity": "The Appendix A list and the specialization of packing_spec meet the origin, lattice and radius conditions at radius four with 25 points. The existence of a larger packing is open.",
+      "quantifiers": "Lean existentially quantifies a nonnegative integer radius and a Finset of five-coordinate integer vectors. The coordinate and lattice conditions apply to every member.",
+      "scope_and_credit": "Genkin posed the five-coordinate question and reports SAT exclusion of a 26-point set containing zero in the radius-four box. The target leaves the radius free.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both bounds include equality. Identical points give zero, which satisfies both one-sided bounds and supplies a witness at scale one.",
+      "clause": "zero-sum-and-one-sided-differences",
+      "conclusion": "The five coordinate equations identify the pair difference with the dyadic multiple of the witness. This gives membership in the corresponding dilate of D5.",
+      "definitions": "The witness vector has sum zero. A lower bound of minus one on all its coordinates, or an upper bound of one on all its coordinates, is exactly the disjunction defining D5.",
+      "dependencies": "Section 2 defines D5 from balanced vectors, their negatives and zero. Section 6 forms the dyadic dilates. Integer scalar multiplication on the vectors acts coordinatewise.",
+      "hypotheses": "Both points lie in the zero-sum lattice. The witness is also zero-sum and satisfies at least one of the two global coordinate inequalities.",
+      "nonvacuity": "Zero, the vector with entries one and minus one and three zeros, and the vector with one entry four and four entries minus one all satisfy D5.",
+      "quantifiers": "For each ordered pair of members, Lean allows its own exponent and vector. Each inequality alternative is universal over all five coordinates.",
+      "scope_and_credit": "Genkin's definitions apply to both constructions. A finite check verified all ordered differences in each 25-point list using scales one, two and four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a zero difference use exponent zero and witness zero. The argument excludes every possible nonzero multiple of eight in the closed coordinate interval from minus eight to eight, and thereby excludes all higher exponents.",
+      "clause": "three-scales-by-parity-normalization",
+      "conclusion": "Zero stays put and some coordinate is odd, so there are at least two parity classes after division. Cross-class differences belong to D5. For a same-class pair, subtracting via a point in another class writes its difference as a sum of two cross-class differences. Each D5 coordinate has absolute value at most four by the zero-sum equation and the one-sided bound. A nonzero sum divisible by eight in every coordinate would then have both an eight and a minus eight. Each summand would have both a four and a minus four, violating the D5 disjunction. Thus any representation of a nonzero difference has exponent at most two. The first three dilates are in the full union, giving the reverse direction.",
+      "definitions": "Parity is the coordinatewise residue modulo two. A cross-class difference has an odd coordinate, so only exponent zero can represent it in the full dyadic union.",
+      "dependencies": "The normalization uses the D5 coordinate bound in five coordinates, the zero-sum equation and integral parity. The division acts injectively on the points and preserves boundedness.",
+      "hypotheses": "The set contains zero and at least one nonzero point, so the largest common exponent k exists. If an original difference is two to the j times z and j is at least k, subtract k from j. If j is smaller than k, each coordinate of z is divisible by two to the k minus j. Dividing z by that integer keeps its sum zero and preserves whichever one-sided inequality it satisfied.",
+      "nonvacuity": "A candidate with more than 25 points has a nonzero point, so the common divisor is finite. The Appendix A set itself has the origin and a point with odd coordinates.",
+      "quantifiers": "From any witness to the paper's existence question, divide every point by the same maximal common power of two. The resulting set admits an exponent at most two for each pair.",
+      "scope_and_credit": "The reduction explains the Lean cap for the full existence question. The paper's SAT exclusion applies to radius four and both constructions give 25 points. Trureturing's 43-point declaration applies to six coordinates.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "654e0e7c907b6ab11433f582fab5b363f8ae219b5076d6e6aa4b48a7362b1aa7",
+  "repository": "lean4human/L4H-20261218-014453-3411-FiveDimensionalDyadicPackingExceedsTwentyFive",
+  "reviewer_operation": "site-review-4ITW4yd_6Te4npLDXaFcmCkGdxKo-KMfgs-nz22YjRc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses cover the full five-coordinate branch of Genkin's question, including the choice of radius, anchored finite zero-sum set, strict threshold and dyadic condition on each pair. Every finite packing fits in some centered box, and translation by one of its points preserves the differences and puts zero in the set. Dividing by the maximal common power of two preserves size and full dyadic membership and leaves at least two parity classes. The same-class difference bound rules out nonzero differences divisible by eight, so exponents zero through two suffice for existence. The reverse direction follows from the paper's union of all dyadic scales. The two 25-point presentations and the reported radius-four exclusion leave the full five-coordinate question open.",
+  "source_digest": "847d244c03b5faa0b69fc8adb8ecbf973960a55ca5b4449eeb6bd06a40456dba",
+  "target_id": "proposition"
+}
